@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+
+<style>
+
+    .buttons {
+        display: flex;
+        justify-content: space-evenly;
+        text-decoration: none;
+    }
+
+    .container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+
+    .card {
+       background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+    border: 1px solid rgba(255, 215, 0, 0.1);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    width: 270px;
+    }
+
+    p {
+        color: white;
+        margin: 10px;
+        padding: 10px;
+    }
+
+    img {
+        width: 200px;
+
+    }
+
+    body {
+        background-color: grey;
+    }
+
+    a {
+        text-decoration: none;
+        background: black;
+        color: white;
+        font-size: 15px;
+        border-radius: 2px;
+        margin: 1px;
+        padding: 3px;
+    }
+
+    h1 {
+        color: white;
+        font-size: 25px;
+    }
+
+    
+</style>
+
+</head>
+<body>
+    <div class="container">
+    <div class="card">
+    <img src="images/5.gif" name="picture" />
+    <h1 id="fullname"></h1>
+    <p id="message"></p>
+    <br />
+    </div>
+    </div>
+    <div class="buttons">
+    <a id="last" href="#">След фото</a>
+    <a id="first" href="#">Назад</a>
+    </div>
+    <script type="text/javascript">
+        var locations = new Array("images/Andrea_Appiani,_,_Kaiserliche_Schatzkammer_Wien_-_Napoleon_I._Bonaparte_(1769-1821)_als_König_von_Italien_-_GG_2346_-_Kunsthistorisches_Museum.jpg", "images/Albert_Einstein_1947.jpg", "images/черчиль.jpg", "images/leonardo_portret-768x746.jpg", "images/македонский.jpg");
+        var massage = new Array("Дай человеку власть, и ты узнаешь, кто он" , "Чем умнее человек, тем легче он признает себя дураком", "У тебя есть враги? Хорошо. Значит, в своей жизни ты что-то когда-то отстаивал","Не оборачивается тот, кто устремлён к звёздам", "Нет ничего невозможного для того, кто попробует" ) 
+        var fullname = new Array("Наполеон Бонапарт", "Альберт Энштейн", "Уинстон Черчиль", "Леонардо Давинчи", "Александр Македонский")
+        var currentImage = 0;
+        
+        let a = document.querySelector("#last");
+        a.addEventListener("click", function() {
+            currentImage++;
+            if (currentImage == locations.length) 
+                currentImage = 0;              
+            document.images["picture"].src = locations[currentImage];
+            document.getElementById("message").innerText = massage[currentImage];
+            document.getElementById("fullname").innerText = fullname[currentImage];
+            return false;
+        });
+
+        let b = document.getElementById("first");
+        b.addEventListener("click", function() {
+            currentImage--;
+            if (currentImage == locations.length) 
+                currentImage = 0;
+            document.images["picture"].src = locations[currentImage];
+            document.getElementById("message").innerText = massage[currentImage];
+            document.getElementById("fullname").innerText = fullname[currentImage];
+            return false;
+        });
+
+
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
